@@ -1,0 +1,101 @@
+:root {
+  --blue: #2563eb;
+  --blue-dark: #1d4ed8;
+  --blue-soft: #eff6ff;
+  --text: #0f172a;
+  --muted: #64748b;
+  --border: #e2e8f0;
+  --bg: #f8fafc;
+  --sidebar-w: 260px;
+}
+
+* { box-sizing: border-box; }
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.btn-primary { --bs-btn-bg: var(--blue); --bs-btn-border-color: var(--blue); --bs-btn-hover-bg: var(--blue-dark); --bs-btn-hover-border-color: var(--blue-dark); border-radius: 10px; }
+.btn-outline-primary { --bs-btn-color: var(--blue); --bs-btn-border-color: var(--blue); --bs-btn-hover-bg: var(--blue); border-radius: 10px; }
+.form-control, .form-select { border-radius: 10px; border-color: var(--border); }
+.form-control:focus, .form-select:focus { border-color: var(--blue); box-shadow: 0 0 0 .2rem rgba(37, 99, 235, .15); }
+.modal-content { border-radius: 16px; border: 0; }
+
+/* ---------- Auth pages ---------- */
+.auth-wrap { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px; background: linear-gradient(135deg, #eff6ff 0%, #ffffff 60%); }
+.auth-card { width: 100%; max-width: 440px; background: #fff; border-radius: 20px; padding: 36px; box-shadow: 0 10px 40px rgba(37, 99, 235, .12); border: 1px solid var(--border); }
+.auth-card .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.25rem; margin-bottom: 24px; }
+.auth-card .brand img { width: 40px; height: 40px; }
+
+/* ---------- Layout ---------- */
+.sidebar {
+  position: fixed; inset: 0 auto 0 0; width: var(--sidebar-w); background: #fff; border-right: 1px solid var(--border);
+  display: flex; flex-direction: column; padding: 20px 16px; z-index: 1040; transition: transform .25s ease;
+}
+.sidebar .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.1rem; padding: 4px 8px 20px; }
+.sidebar .brand img { width: 36px; height: 36px; }
+.sidebar .nav-link-item {
+  display: flex; align-items: center; gap: 12px; padding: 11px 14px; border-radius: 12px; color: var(--muted);
+  text-decoration: none; font-weight: 500; margin-bottom: 4px; cursor: pointer;
+}
+.sidebar .nav-link-item:hover { background: var(--bg); color: var(--text); }
+.sidebar .nav-link-item.active { background: var(--blue-soft); color: var(--blue); }
+.sidebar .profile { margin-top: auto; border-top: 1px solid var(--border); padding-top: 16px; display: flex; align-items: center; gap: 10px; }
+.avatar { width: 40px; height: 40px; border-radius: 50%; background: var(--blue); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700; flex-shrink: 0; }
+.profile .info { min-width: 0; flex: 1; }
+.profile .info div { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.main { margin-left: var(--sidebar-w); min-height: 100vh; }
+.topbar {
+  position: sticky; top: 0; z-index: 1020; background: rgba(248, 250, 252, .92); backdrop-filter: blur(8px);
+  display: flex; align-items: center; gap: 12px; padding: 16px 28px; border-bottom: 1px solid var(--border);
+}
+.search-box { position: relative; flex: 1; max-width: 520px; }
+.search-box i { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--muted); }
+.search-box input { padding-left: 40px; background: #fff; }
+.content { padding: 28px; }
+.page-title { font-weight: 700; font-size: 1.5rem; margin-bottom: 4px; }
+
+.sidebar-backdrop { display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, .45); z-index: 1030; }
+
+/* ---------- Cards ---------- */
+.card-box { background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 20px; box-shadow: 0 1px 3px rgba(15, 23, 42, .04); }
+.stat-card { display: flex; align-items: center; gap: 16px; }
+.stat-icon { width: 52px; height: 52px; border-radius: 14px; background: var(--blue-soft); color: var(--blue); display: flex; align-items: center; justify-content: center; font-size: 1.5rem; }
+.stat-value { font-size: 1.6rem; font-weight: 700; line-height: 1.1; }
+.stat-label { color: var(--muted); font-size: .9rem; }
+
+.file-icon { font-size: 1.7rem; }
+.doc-name { font-weight: 600; max-width: 340px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.doc-desc { color: var(--muted); font-size: .85rem; max-width: 340px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.table > :not(caption) > * > * { padding: 14px 12px; vertical-align: middle; }
+.table thead th { color: var(--muted); font-weight: 600; font-size: .8rem; text-transform: uppercase; letter-spacing: .04em; border-bottom: 1px solid var(--border); }
+.badge-cat { background: var(--blue-soft); color: var(--blue); font-weight: 500; border-radius: 8px; padding: 6px 10px; }
+.action-btn { border: 0; background: transparent; color: var(--muted); width: 34px; height: 34px; border-radius: 8px; }
+.action-btn:hover { background: var(--blue-soft); color: var(--blue); }
+.action-btn.danger:hover { background: #fee2e2; color: #dc2626; }
+
+.type-row { margin-bottom: 14px; }
+.type-row .progress { height: 8px; border-radius: 8px; background: var(--blue-soft); }
+.type-row .progress-bar { background: var(--blue); }
+
+.empty-state { text-align: center; padding: 48px 16px; color: var(--muted); }
+.empty-state i { font-size: 3rem; color: #cbd5e1; }
+
+.preview-frame { width: 100%; height: 70vh; border: 0; border-radius: 10px; }
+.preview-text { background: var(--bg); border-radius: 10px; padding: 16px; max-height: 70vh; overflow: auto; white-space: pre-wrap; word-break: break-word; }
+.preview-img { max-width: 100%; max-height: 70vh; border-radius: 10px; }
+
+.toast-container { z-index: 2000; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 991.98px) {
+  .sidebar { transform: translateX(-100%); }
+  .sidebar.open { transform: translateX(0); box-shadow: 0 0 40px rgba(0, 0, 0, .2); }
+  .sidebar-backdrop.show { display: block; }
+  .main { margin-left: 0; }
+  .topbar { padding: 12px 16px; }
+  .content { padding: 18px 14px; }
+  .doc-name, .doc-desc { max-width: 190px; }
+}

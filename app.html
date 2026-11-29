@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard | Document Management System</title>
+  <link rel="icon" href="/images/logo.svg">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="/css/style.css" rel="stylesheet">
+</head>
+<body>
+
+  <!-- ===== Sidebar ===== -->
+  <aside class="sidebar" id="sidebar">
+    <div class="brand"><img src="/images/logo.svg" alt="Logo"> DocuVault DMS</div>
+
+    <button class="btn btn-primary mb-3 py-2" id="btnUploadSide"><i class="bi bi-cloud-arrow-up me-2"></i>Upload Document</button>
+
+    <nav>
+      <a class="nav-link-item active" data-view="dashboard"><i class="bi bi-grid-1x2-fill"></i> Dashboard</a>
+      <a class="nav-link-item" data-view="documents"><i class="bi bi-folder2-open"></i> My Documents</a>
+      <a class="nav-link-item" data-view="categories"><i class="bi bi-tags-fill"></i> Categories</a>
+    </nav>
+
+    <div class="profile">
+      <div class="avatar" id="userAvatar">U</div>
+      <div class="info">
+        <div class="fw-semibold" id="userName">User</div>
+        <div class="small text-secondary" id="userEmail"></div>
+      </div>
+      <button class="action-btn" id="btnLogout" title="Log out"><i class="bi bi-box-arrow-right"></i></button>
+    </div>
+  </aside>
+  <div class="sidebar-backdrop" id="backdrop"></div>
+
+  <!-- ===== Main ===== -->
+  <main class="main">
+    <header class="topbar">
+      <button class="btn btn-light d-lg-none" id="btnMenu" aria-label="Menu"><i class="bi bi-list fs-5"></i></button>
+      <div class="search-box">
+        <i class="bi bi-search"></i>
+        <input type="search" class="form-control" id="globalSearch" placeholder="Search by file name or category...">
+      </div>
+      <button class="btn btn-primary ms-auto d-none d-md-inline-block" id="btnUploadTop"><i class="bi bi-plus-lg me-1"></i>Upload</button>
+    </header>
+
+    <div class="content">
+
+      <!-- Dashboard view -->
+      <section id="view-dashboard">
+        <h1 class="page-title">Dashboard</h1>
+        <p class="text-secondary mb-4">Overview of your document library.</p>
+
+        <div class="row g-3 mb-4">
+          <div class="col-12 col-md-6 col-xl-3"><div class="card-box stat-card"><div class="stat-icon"><i class="bi bi-files"></i></div><div><div class="stat-value" id="statDocs">0</div><div class="stat-label">Total Documents</div></div></div></div>
+          <div class="col-12 col-md-6 col-xl-3"><div class="card-box stat-card"><div class="stat-icon"><i class="bi bi-hdd-fill"></i></div><div><div class="stat-value" id="statStorage">0 B</div><div class="stat-label">Storage Used</div></div></div></div>
+          <div class="col-12 col-md-6 col-xl-3"><div class="card-box stat-card"><div class="stat-icon"><i class="bi bi-tags"></i></div><div><div class="stat-value" id="statCats">0</div><div class="stat-label">Categories</div></div></div></div>
+          <div class="col-12 col-md-6 col-xl-3"><div class="card-box stat-card"><div class="stat-icon"><i class="bi bi-pie-chart-fill"></i></div><div><div class="stat-value" id="statTypes">0</div><div class="stat-label">File Types</div></div></div></div>
+        </div>
+
+        <div class="row g-3">
+          <div class="col-12 col-xl-8">
+            <div class="card-box">
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <h5 class="fw-bold mb-0">Recently Uploaded</h5>
+                <a class="small" href="#" id="linkViewAll">View all</a>
+              </div>
+              <div id="recentList"></div>
+            </div>
+          </div>
+          <div class="col-12 col-xl-4">
+            <div class="card-box">
+              <h5 class="fw-bold mb-3">File Type Statistics</h5>
+              <div id="typeStats"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Documents view -->
+      <section id="view-documents" class="d-none">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+          <div>
+            <h1 class="page-title">My Documents</h1>
+            <p class="text-secondary mb-0" id="docCount"></p>
+          </div>
+          <button class="btn btn-primary" id="btnUploadDocs"><i class="bi bi-cloud-arrow-up me-2"></i>Upload Document</button>
+        </div>
+
+        <div class="card-box mb-3">
+          <div class="row g-2">
+            <div class="col-12 col-md-6 col-xl-3">
+              <label class="form-label small text-secondary mb-1">Category</label>
+              <select class="form-select" id="filterCategory"></select>
+            </div>
+            <div class="col-6 col-md-3 col-xl-2">
+              <label class="form-label small text-secondary mb-1">File type</label>
+              <select class="form-select" id="filterType">
+                <option value="">All types</option>
+                <option value="pdf">PDF</option>
+                <option value="docx">DOCX</option>
+                <option value="doc">DOC</option>
+                <option value="txt">TXT</option>
+                <option value="jpg">JPG</option>
+                <option value="png">PNG</option>
+                <option value="xlsx">XLSX</option>
+              </select>
+            </div>
+            <div class="col-6 col-md-3 col-xl-2">
+              <label class="form-label small text-secondary mb-1">Sort</label>
+              <select class="form-select" id="filterSort">
+                <option value="newest">Newest first</option>
+                <option value="oldest">Oldest first</option>
+              </select>
+            </div>
+            <div class="col-6 col-md-3 col-xl-2">
+              <label class="form-label small text-secondary mb-1">From date</label>
+              <input type="date" class="form-control" id="filterFrom">
+            </div>
+            <div class="col-6 col-md-3 col-xl-2">
+              <label class="form-label small text-secondary mb-1">To date</label>
+              <input type="date" class="form-control" id="filterTo">
+            </div>
+            <div class="col-12 col-xl-1 d-flex align-items-end">
+              <button class="btn btn-outline-primary w-100" id="btnClearFilters">Reset</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card-box p-0">
+          <div class="table-responsive">
+            <table class="table mb-0 align-middle">
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th class="d-none d-md-table-cell">Category</th>
+                  <th class="d-none d-lg-table-cell">Size</th>
+                  <th class="d-none d-lg-table-cell">Uploaded</th>
+                  <th class="text-end">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="docTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Categories view -->
+      <section id="view-categories" class="d-none">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+          <div>
+            <h1 class="page-title">Categories</h1>
+            <p class="text-secondary mb-0">Organize your documents into groups.</p>
+          </div>
+          <button class="btn btn-primary" id="btnNewCategory"><i class="bi bi-plus-lg me-2"></i>New Category</button>
+        </div>
+        <div class="row g-3" id="categoryGrid"></div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- ===== Upload modal ===== -->
+  <div class="modal fade" id="uploadModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <form class="modal-content" id="uploadForm" novalidate>
+        <div class="modal-header border-0"><h5 class="modal-title fw-bold">Upload Document</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+        <div class="modal-body">
+          <div class="alert alert-danger d-none" id="uploadError"></div>
+          <div class="mb-3">
+            <label class="form-label" for="uploadFile">File</label>
+            <input type="file" class="form-control" id="uploadFile" accept=".pdf,.docx,.doc,.txt,.jpg,.jpeg,.png,.xlsx">
+            <div class="form-text">PDF, DOCX, DOC, TXT, JPG, PNG, XLSX. Max 10 MB.</div>
+          </div>
+          <div class="mb-3">
+            <label class="form-label" for="uploadCategory">Category</label>
+            <select class="form-select" id="uploadCategory"></select>
+          </div>
+          <div class="mb-3">
+            <label class="form-label" for="uploadDesc">Description (optional)</label>
+            <textarea class="form-control" id="uploadDesc" rows="2" maxlength="500"></textarea>
+          </div>
+          <div class="progress d-none" id="uploadProgressWrap" style="height: 20px; border-radius: 10px;">
+            <div class="progress-bar" id="uploadProgress" role="progressbar" style="width: 0%">0%</div>
+          </div>
+        </div>
+        <div class="modal-footer border-0">
+          <button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="btnUploadSubmit"><i class="bi bi-cloud-arrow-up me-1"></i>Upload</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===== Edit document modal ===== -->
+  <div class="modal fade" id="editModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <form class="modal-content" id="editForm" novalidate>
+        <div class="modal-header border-0"><h5 class="modal-title fw-bold">Rename / Edit Details</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+        <div class="modal-body">
+          <div class="alert alert-danger d-none" id="editError"></div>
+          <div class="mb-3">
+            <label class="form-label" for="editName">Document name</label>
+            <input type="text" class="form-control" id="editName" maxlength="150" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label" for="editCategory">Category</label>
+            <select class="form-select" id="editCategory"></select>
+          </div>
+          <div class="mb-3">
+            <label class="form-label" for="editDesc">Description</label>
+            <textarea class="form-control" id="editDesc" rows="3" maxlength="500"></textarea>
+          </div>
+        </div>
+        <div class="modal-footer border-0">
+          <button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===== Category modal ===== -->
+  <div class="modal fade" id="categoryModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <form class="modal-content" id="categoryForm" novalidate>
+        <div class="modal-header border-0"><h5 class="modal-title fw-bold" id="categoryModalTitle">New Category</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+        <div class="modal-body">
+          <div class="alert alert-danger d-none" id="categoryError"></div>
+          <label class="form-label" for="categoryName">Category name</label>
+          <input type="text" class="form-control" id="categoryName" maxlength="50" required>
+        </div>
+        <div class="modal-footer border-0">
+          <button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===== Preview modal ===== -->
+  <div class="modal fade" id="previewModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header border-0"><h5 class="modal-title fw-bold text-truncate" id="previewTitle">Preview</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+        <div class="modal-body text-center" id="previewBody"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== Confirm modal ===== -->
+  <div class="modal fade" id="confirmModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-sm">
+      <div class="modal-content">
+        <div class="modal-body text-center p-4">
+          <i class="bi bi-exclamation-triangle-fill text-danger fs-1"></i>
+          <h5 class="fw-bold mt-2">Are you sure?</h5>
+          <p class="text-secondary mb-4" id="confirmText"></p>
+          <button class="btn btn-light me-2" data-bs-dismiss="modal">Cancel</button>
+          <button class="btn btn-danger" id="confirmYes">Delete</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-container position-fixed top-0 end-0 p-3" id="toastBox"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>
